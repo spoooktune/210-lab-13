@@ -5,20 +5,17 @@
 #include <algorithm>
 #include <fstream>
 #include <string>
-#include <array>
+#include <vector>
 
 using namespace std;
-
-// roster size
-const int SIZE = 30;
 
 /*
 made function to demonstrate find member func, since it is used multiple times,
 checks for student postion based on target given + outputs,
 says student not found if it is out of bounds
 */
-void find_student(array<string, SIZE> ro, string target){
-    array<string, SIZE>::iterator it;
+void find_student(vector<string> ro, string target){
+    vector<string>::iterator it;
     it = find(ro.begin(), ro.end(), target);
     if (it != ro.end()){
         cout << target << " found in position " << it - ro.begin() << endl;
@@ -30,14 +27,15 @@ void find_student(array<string, SIZE> ro, string target){
 
 // Have array of student names for a class roster, manipulated in main
 int main() {
-    array <string, SIZE> roster;
+    vector <string> roster;
 
     // inputting names from class_roster.txt into array roster
     ifstream names;
     names.open("class_roster.txt");
     if (names.good()){
-        for (int i = 0; i < SIZE; i++){
-            names >> roster[i];
+        string student;
+        while (getline(names, student)){
+            roster.push_back(student);
         }
         names.close();
     }
