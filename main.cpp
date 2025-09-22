@@ -5,6 +5,8 @@
 #include <algorithm>
 #include <fstream>
 #include <string>
+
+// replaced #include <array> with vector
 #include <vector>
 
 using namespace std;
@@ -13,6 +15,8 @@ using namespace std;
 made function to demonstrate find member func, since it is used multiple times,
 checks for student postion based on target given + outputs,
 says student not found if it is out of bounds
+
+parameter is now vector<string>, iterator belongs to vector
 */
 void find_student(vector<string> ro, string target){
     vector<string>::iterator it;
@@ -25,11 +29,12 @@ void find_student(vector<string> ro, string target){
     }
 }
 
-// Have array of student names for a class roster, manipulated in main
+// Have vector of student names for a class roster, manipulated in main
 int main() {
     vector <string> roster;
 
-    // inputting names from class_roster.txt into array roster
+    // inputting names from class_roster.txt into vector roster
+    // uses getline to check if line in class_roster.txt is empty, adds line to roster vector
     ifstream names;
     names.open("class_roster.txt");
     if (names.good()){
@@ -46,7 +51,7 @@ int main() {
     // outputs class size, should be 30
     cout << "Roster Data\n---------------\nClass Size: " << roster.size() << endl;
 
-    // outputs unsorted array of names
+    // outputs unsorted vector of names
     cout << "Full Roster: ";
     for (string student : roster){
         cout << student << " ";
